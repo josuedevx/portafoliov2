@@ -1,114 +1,87 @@
-import { useEffect, useRef } from "react";
-import {
-  Navigate,
-  NavLink,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
-import {
-  VscFiles,
-  VscAccount,
-  VscMail,
-  VscSettingsGear,
-  VscSourceControl,
-  VscCode,
-} from "react-icons/vsc";
+import { Box, Divider, Grid, GridItem, Show } from "@chakra-ui/react";
+import ToolBar from "./components/ToolBar";
+import ActivityBar from "./components/ActivityBar";
+import Explorer from "./components/Explorer";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import TabsBar from "./components/TabsBar";
+import { labels } from "./data/labels";
+import { useState, useRef, useEffect } from "react";
 import About from "./pages/About";
+import { Route, Routes } from "react-router-dom";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Theme from "./pages/Theme";
 
-const pages = [
-  { path: "/", label: "Inicio", file: "home.js", icon: VscFiles, Page: Home },
-  {
-    path: "/about",
-    label: "Sobre mí",
-    file: "about.html",
-    icon: VscAccount,
-    Page: About,
-  },
-  {
-    path: "/projects",
-    label: "Proyectos",
-    file: "projects.json",
-    icon: VscCode,
-    Page: Projects,
-  },
-  {
-    path: "/contact",
-    label: "Contacto",
-    file: "contact.ts",
-    icon: VscMail,
-    Page: Contact,
-  },
-  {
-    path: "/theme",
-    label: "Temas",
-    file: "theme.css",
-    icon: VscSettingsGear,
-    Page: Theme,
-  },
-];
-
-export default function App() {
-  const { pathname } = useLocation();
-  const current = pages.find((p) => p.path === pathname) ?? pages[0];
-  const editor = useRef<HTMLElement>(null);
+function App() {
+  const [selectedPage, setSelectedPage] = useState("home.js");
+  const editor = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    document.title = current.label + " | Josué Álvarez Rodríguez";
+    document.title = labels[selectedPage] + " | Josué Álvarez Rodríguez";
     editor.current?.scrollTo(0, 0);
-    editor.current?.focus({ preventScroll: true });
-  }, [current]);
+  }, [selectedPage]);
   return (
-    <div className="workspace">
-      <header>
-        <img
-          src={import.meta.env.BASE_URL + "assets/vscode_icon.svg"}
-          width="19"
-          alt=""
+    <Grid
+      templateAreas={{
+        base: `"tool tool" "activity main" "footer footer"`,
+        lg: `"tool tool tool" "activity explorer main" "footer footer footer"`,
+      }}
+      templateColumns={{
+        base: "40px 1fr",
+        lg: "70px 250px 1fr",
+      }}
+      templateRows="auto 1fr auto"
+      height="100dvh"
+    >
+      <GridItem area="tool" marginTop={2}>
+        <ToolBar />
+        <Divider orientation="horizontal" marginTop={1} />
+      </GridItem>
+      <GridItem area="activity" height="100%">
+        <ActivityBar
+          selectedPage={selectedPage}
+          onSelectPage={setSelectedPage}
         />
-        Josué Álvarez Rodríguez · Portafolio
-        <span aria-hidden="true" />
-      </header>
-      <nav className="rail" aria-label="Secciones">
-        {pages.map(({ path, label, icon: Icon }) => (
-          <NavLink key={path} to={path} aria-label={label} title={label}>
-            <Icon />
-          </NavLink>
-        ))}
-      </nav>
-      <nav className="files" aria-label="Explorador de archivos">
-        <p>EXPLORADOR</p>
-        <strong>⌄ PORTAFOLIO</strong>
-        {pages.map(({ path, file, label }) => (
-          <NavLink key={path} to={path}>
-            <span>{file}</span> {label}
-          </NavLink>
-        ))}
-      </nav>
-      <div className="editor">
-        <nav className="tabs" aria-label="Pestañas">
-          {pages.map(({ path, label, file }) => (
-            <NavLink key={path} to={path} title={file}>
-              {label}
-              <small>{file}</small>
-            </NavLink>
-          ))}
-        </nav>
-        <main tabIndex={-1} ref={editor}>
+      </GridItem>
+      <Show above="lg">
+        <GridItem area="explorer" height="100%">
+          <Explorer
+            selectedPage={selectedPage}
+            onSelectPage={setSelectedPage}
+          />
+        </GridItem>
+      </Show>
+      <GridItem area="main" overflowX={"auto"}>
+        <TabsBar selectedTab={selectedPage} onSelectTab={setSelectedPage} />
+        <Box as="main" ref={editor} overflowY="auto" height="calc(100% - 40px)">
           <Routes>
-            {pages.map(({ path, Page }) => (
-              <Route key={path} path={path} element={<Page />} />
-            ))}
-            <Route path="*" element={<Navigate replace to="/" />} />
+            <Route path="/" element={<Home setPage={setSelectedPage} />} />
+            <Route
+              path="/about"
+              element={<About setPage={setSelectedPage} />}
+            />
+            <Route
+              path="/projects"
+              element={<Projects setPage={setSelectedPage} />}
+            />
+            <Route
+              path="/contact"
+              element={<Contact setPage={setSelectedPage} />}
+            />
+            <Route
+              path="/theme"
+              element={<Theme setPage={setSelectedPage} />}
+            />
           </Routes>
-        </main>
-      </div>
-      <footer>
-        <VscSourceControl /> main <span>{current.file} · UTF-8</span>
-      </footer>
-    </div>
+        </Box>
+      </GridItem>
+
+      <GridItem area="footer" marginX="2px">
+        <Divider orientation="horizontal" />
+        <Footer />
+      </GridItem>
+    </Grid>
   );
 }
+
+export default App;

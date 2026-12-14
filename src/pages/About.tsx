@@ -1,86 +1,139 @@
-import { DownloadCV, Tags } from "../components/Profile";
-const skills = {
-  Frontend: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS"],
-  Backend: [
-    "Node.js",
-    "Express",
-    "PHP",
-    "Laravel",
-    "APIs REST",
-    "JWT",
-    "Stripe",
-  ],
-  Datos: ["MySQL", "PostgreSQL"],
-  "Infraestructura y herramientas": [
-    "Docker",
-    "Google Cloud",
-    "Cloudflare Workers",
-    "Plesk",
-    "Vercel",
-    "Git/GitHub",
-    "Postman",
-  ],
-};
-export default function About() {
-  return (
-    <div className="content">
-      <h1>Sobre mí</h1>
-      <div className="bio">
-        <section>
-          <p>
-            Soy Ingeniero en Sistemas Computacionales y desarrollador full
-            stack. Trabajo con JavaScript, React, Next.js, Node.js, PHP/Laravel
-            y MySQL. Construyo APIs REST e integro autenticación segura y pagos
-            en línea con Stripe.
-          </p>
-          <p>
-            Actualmente en Link Socially desarrollo una plataforma SaaS de
-            audiolibros con Node.js/Express y MySQL, autenticación JWT y pagos
-            con Stripe Checkout y webhooks.
-          </p>
-          <p>
-            En Turing Inteligencia Artificial lideré el desarrollo de más de 10
-            plataformas web empresariales con React y Node.js desplegadas en
-            Google Cloud. Implementé autenticación federada (Okta/PingOne,
-            SAML/JWT) para más de 1,200 usuarios y un portal con más de 5,000
-            documentos PDF. También capacité a más de 100 usuarios en el uso de
-            esas plataformas.
-          </p>
-          <p>
-            Además, he desarrollado una plataforma de invitaciones digitales con
-            Next.js y Laravel, Shutter Terms para contratos de servicios
-            fotográficos y DosisClara, una PWA y app móvil de recordatorios. Me
-            interesa llevar productos completos a producción, desde el diseño de
-            datos y la API hasta los pagos, el despliegue y el monitoreo.
-          </p>
-          <DownloadCV />
-        </section>
-        <dl>
-          <dt>Formación</dt>
-          <dd>
-            Ingeniería en Sistemas Computacionales · Universidad Politécnica de
-            Atlacomulco (2023)
-          </dd>
-          <dt>Stack principal</dt>
-          <dd>
-            JavaScript · React · Next.js · Node.js/Express · PHP/Laravel · MySQL
-            · APIs REST
-          </dd>
-          <dt>Ubicación</dt>
-          <dd>Tlalpujahua, Michoacán, México</dd>
-          <dt>Idiomas</dt>
-          <dd>Español nativo e inglés intermedio con lectura técnica fluida</dd>
-        </dl>
-      </div>
-      <h2>Habilidades</h2>
-      <div className="cards">
-        {Object.entries(skills).map(([name, items]) => (
-          <section key={name}>
-            <h3>{name}</h3>
-            <Tags items={items} />
-          </section>
-        ))}
-      </div>
-    </div>
-  );
+import {
+  VStack,
+  Text,
+  HStack,
+  Button,
+  Grid,
+  GridItem,
+  Box,
+  Heading,
+  keyframes,
+} from "@chakra-ui/react";
+import { FaDownload } from "react-icons/fa6";
+import { useEffect, useState } from "react";
+import { aboutMe, technicalSkills } from "../data/about";
+
+interface Props {
+  setPage: (page: string) => void;
 }
+
+const fadeIn = keyframes`
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+`;
+
+const About = ({ setPage }: Props) => {
+  const [loading, setLoading] = useState(false);
+
+  const downloadCV = () => {
+    setLoading(true);
+    const link = document.createElement("a");
+    link.href = aboutMe.cvPath;
+    link.setAttribute("download", aboutMe.cvFileNameAfterDownload);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    setPage("about.html");
+  }, [setPage]);
+
+  return (
+    <VStack
+      alignItems="left"
+      justify="center"
+      padding={{ base: "5", md: "10" }}
+      spacing={8}
+      animation={`${fadeIn} 0.5s ease-out`}
+    >
+      <Box>
+        <Heading
+          as="h1"
+          fontSize={{ base: "2xl", md: "4xl" }}
+          fontWeight="bold"
+          color="#0BCEAF"
+          mb={4}
+        >
+          Sobre mí
+        </Heading>
+        {aboutMe.description.map((text, idx) => (
+          <Text
+            key={idx}
+            fontSize={{ base: "lg", md: "xl" }}
+            mb={4}
+            lineHeight="tall"
+          >
+            {text}
+          </Text>
+        ))}
+      </Box>
+
+      <Button
+        marginTop={6}
+        width="200px"
+        background="#0BCEAF"
+        color="gray.900"
+        onClick={downloadCV}
+        _hover={{ background: "#09a88d" }}
+        _active={{ transform: "scale(0.96)", background: "#079f84" }}
+        transition="all 0.2s ease"
+        isLoading={loading}
+        loadingText="Descargando..."
+      >
+        <FaDownload />
+        <Text marginLeft={2}>Descargar CV</Text>
+      </Button>
+
+      <Box width="100%">
+        <Heading
+          as="h2"
+          fontSize={{ base: "xl", md: "2xl" }}
+          fontWeight="bold"
+          mb={8}
+          color="#0BCEAF"
+        >
+          Conocimientos Técnicos
+        </Heading>
+        <Grid
+          templateColumns={{
+            base: "1fr",
+            md: "repeat(2, 1fr)",
+            lg: "repeat(3, 1fr)",
+          }}
+          gap={8}
+        >
+          {Object.entries(technicalSkills).map(([category, skills]) => (
+            <GridItem
+              key={category}
+              bg="whiteAlpha.50"
+              borderRadius="xl"
+              p={6}
+              boxShadow="sm"
+              _hover={{
+                transform: "translateY(-2px)",
+                boxShadow: "md",
+              }}
+              transition="all 0.3s"
+            >
+              <Text fontWeight="bold" fontSize="lg" color="#0BCEAF" mb={4}>
+                {category}
+              </Text>
+              <VStack align="start" spacing={3}>
+                {skills.map((skill) => (
+                  <HStack key={skill} spacing={3} width="100%">
+                    <Box w="2" h="2" borderRadius="full" bg="#0BCEAF" />
+                    <Text fontSize="md">{skill}</Text>
+                  </HStack>
+                ))}
+              </VStack>
+            </GridItem>
+          ))}
+        </Grid>
+      </Box>
+    </VStack>
+  );
+};
+
+export default About;

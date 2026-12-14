@@ -1,6 +1,17 @@
 import { Box, Heading, VStack, useColorModeValue } from "@chakra-ui/react";
 import ThemeSwitcher from "../components/ThemeSwitcher";
-const Theme = () => {
+import { useEffect } from "react";
+
+interface Props {
+  setPage: (page: string) => void;
+}
+
+const Theme = ({ setPage }: Props) => {
+  useEffect(() => {
+    setPage("theme.css");
+  }, [setPage]);
+
+  // Theme-aware colors
   const headingColor = useColorModeValue("syntax.keyword", "#0BCEAF");
   const bgColor = useColorModeValue("nightOwl.bg", "gray.800");
 

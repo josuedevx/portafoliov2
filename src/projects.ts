@@ -16,6 +16,7 @@ interface Project {
   role: string;
   stack: string[];
   icon: IconType;
+  image?: string;
   demo?: string;
   repo?: string;
 }
@@ -38,6 +39,7 @@ export const projects: Project[] = [
     role: "Desarrollo full stack",
     stack: ["Node.js", "Express", "MySQL", "JWT", "Stripe"],
     icon: LuHeadphones,
+    image: "audiobooks.png",
   },
   {
     name: "Shutter Terms",
@@ -62,6 +64,7 @@ export const projects: Project[] = [
     role: "Desarrollo web y móvil",
     stack: ["React", "React Native/Expo", "PWA", "IndexedDB"],
     icon: LuPill,
+    image: "dosisclaraweb.png",
     repo: "https://github.com/josuedevx/dosis-clara",
     demo: "https://dosis-clara.vercel.app/",
   },
@@ -72,6 +75,7 @@ export const projects: Project[] = [
     role: "Desarrollo full stack",
     stack: ["PHP", "MySQL", "OAuth 2.0", "Gemini IA"],
     icon: LuSearch,
+    image: "keygenerador.png",
   },
   {
     name: "Plataformas empresariales en Turing",
@@ -88,6 +92,7 @@ export const projects: Project[] = [
     role: "Desarrollo frontend",
     stack: ["React", "Vite", "Chart.js", "IndexedDB"],
     icon: LuPiggyBank,
+    image: "ahorro.png",
     repo: "https://github.com/josuedevx/app-ahorro",
     demo: "https://app-ahorro-sable.vercel.app/",
   },

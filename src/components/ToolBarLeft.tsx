@@ -1,0 +1,34 @@
+import { HStack, Image, Show, Text } from "@chakra-ui/react";
+import VSCodeLogo from "/assets/vscode_icon.svg";
+
+const ToolBarLeft = () => {
+  const tools = [
+    "Archivo",
+    "Editar",
+    "Ver",
+    "Ir",
+    "Ejecutar",
+    "Terminal",
+    "Ayuda",
+  ];
+  return (
+    <HStack>
+      <Image marginRight={2} marginTop="3px" src={VSCodeLogo} boxSize="20px" />
+      <Show above="xl">
+        {tools.map((tool) => (
+          <Text
+            fontSize="13px"
+            marginX="3px"
+            key={tool}
+            userSelect="none"
+            cursor="pointer"
+          >
+            {tool}
+          </Text>
+        ))}
+      </Show>
+    </HStack>
+  );
+};
+
+export default ToolBarLeft;
