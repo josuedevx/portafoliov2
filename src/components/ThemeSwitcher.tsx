@@ -32,12 +32,17 @@ const ThemeSwitcher = () => {
   const cardBg = useColorModeValue("rgba(1, 22, 39, 0.8)", "gray.800");
   const borderColor = useColorModeValue(
     "rgba(126, 87, 194, 0.3)",
-    "rgba(86, 156, 214, 0.3)"
+    "rgba(86, 156, 214, 0.3)",
   );
   const activeBorderColor = useColorModeValue("syntax.keyword", "#0BCEAF");
   const textColor = useColorModeValue("nightOwl.text", "whiteAlpha.900");
   const descriptionColor = useColorModeValue("gray.400", "gray.300");
 
+  const shadow = useColorModeValue(
+    "rgba(126,87,194,.2)",
+    "rgba(86,156,214,.2)",
+  );
+  const hover = useColorModeValue("rgba(126,87,194,.1)", "rgba(86,156,214,.1)");
   return (
     <SimpleGrid
       columns={{ base: 1, md: 2 }}
@@ -62,10 +67,7 @@ const ThemeSwitcher = () => {
             backdropFilter="blur(10px)"
             _hover={{
               transform: "translateY(-5px)",
-              boxShadow: `0 4px 6px ${useColorModeValue(
-                "rgba(126, 87, 194, 0.2)",
-                "rgba(86, 156, 214, 0.2)"
-              )}`,
+              boxShadow: `0 4px 6px ${shadow}`,
             }}
           >
             <Image
@@ -83,19 +85,15 @@ const ThemeSwitcher = () => {
               {theme.description}
             </Text>
             <Button
-              color={isActive ? "white" : activeBorderColor}
+              color={isActive ? "#011627" : activeBorderColor}
               bg={isActive ? activeBorderColor : "transparent"}
               border={`1px solid ${activeBorderColor}`}
               _hover={{
-                bg: isActive
-                  ? activeBorderColor
-                  : useColorModeValue(
-                      "rgba(126, 87, 194, 0.1)",
-                      "rgba(86, 156, 214, 0.1)"
-                    ),
+                bg: isActive ? activeBorderColor : hover,
               }}
               onClick={() => setColorMode(theme.key)}
               isDisabled={isActive}
+              _disabled={{ opacity: 1 }}
               width="100%"
               transition="all 0.2s ease"
             >

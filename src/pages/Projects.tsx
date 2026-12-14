@@ -1,44 +1,46 @@
-import { SimpleGrid, keyframes } from "@chakra-ui/react";
-import { useEffect } from "react";
-import Project from "../components/Projects/Project";
-import { projects } from "../../public/data/projects";
+import { projects } from "../projects";
+import { Tags } from "../components/Profile";
+import { VscLock, VscLinkExternal, VscGithub } from "react-icons/vsc";
 
-interface Props {
-  setPage: (page: string) => void;
-}
-
-const fadeIn = keyframes`
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-`;
-
-const Projects = ({ setPage }: Props) => {
-  useEffect(() => {
-    setPage("projects.json");
-  }, []);
-
+export default function Projects() {
   return (
-    <SimpleGrid
-      columns={{ sm: 1, md: 2, lg: 3 }}
-      padding={10}
-      spacing={6}
-      minWidth={"100%"}
-      maxH={"100%"}
-      animation={`${fadeIn} 0.5s ease-out`}
-    >
-      {projects.map((project, index) => (
-        <Project
-          key={index}
-          ImageURL={project.ImageURL}
-          Title={project.Title}
-          Description={project.Description}
-          Technologies={project.Technologies}
-          Source={project.Source}
-          Demo={project.Demo}
-        />
-      ))}
-    </SimpleGrid>
+    <div className="content">
+      <h1>Proyectos</h1>
+      <div className="cards">
+        {projects.map(
+          ({ name, description, role, stack, icon: Icon, repo, demo }) => (
+            <article key={name}>
+              <div className="art" aria-hidden="true">
+                <Icon />
+              </div>
+              <div className="details">
+                <p className="kicker">{role}</p>
+                <h2>{name}</h2>
+                <p>{description}</p>
+                <Tags items={stack} />
+                <div className="links">
+                  {repo && (
+                    <a href={repo} aria-label={"Código de " + name}>
+                      <VscGithub /> Código
+                    </a>
+                  )}
+                  {demo && (
+                    <a href={demo} aria-label={"Demo de " + name}>
+                      <VscLinkExternal /> Demo
+                    </a>
+                  )}
+                  {!repo && !demo && (
+                    <span>
+                      <VscLock /> Proyecto privado · Disponible para platicar en
+                      entrevista
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ),
+        )}
+      </div>
+    </div>
   );
-};
-
-export default Projects;
+}

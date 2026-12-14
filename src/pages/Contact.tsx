@@ -1,151 +1,39 @@
-import {
-  Box,
-  Button,
-  useToast,
-  HStack,
-  VStack,
-  useBreakpointValue,
-} from "@chakra-ui/react";
-import { Formik, Form } from "formik";
-import { useState, useEffect } from "react";
-import { validationSchema, FormValues } from "../utils/validation";
-import { sendEmail } from "../utils/sendEmail";
-
-import ContactDetails from "../components/Contact/ContactDetails";
-import ContactCodeLines from "../components/Contact/ContactCodeLines";
-import ContactForm from "../components/Contact/ContactForm";
-
-interface Props {
-  setPage: (page: string) => void;
-}
-
-const Contact = ({ setPage }: Props) => {
-  useEffect(() => {
-    setPage("contact.ts");
-  }, []);
-
-  const toast = useToast();
-  const [totalLines, setTotalLines] = useState(14);
-  const [messageLines, setMessageLines] = useState(1);
-  const isMobile = useBreakpointValue({ base: true, md: false });
-  const [loading, setLoading] = useState(false);
-
-  const initialValues: FormValues = {
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  };
-
-  const handleSubmit = async (values: FormValues, { resetForm }: any) => {
-    setLoading(true);
-    try {
-      const result = await sendEmail(values);
-      if (result.status === 200)
-        toast({
-          title: "Mensaje enviado",
-          description: "¡Tu mensaje se ha enviado correctamente!",
-          status: "success",
-          duration: 3000,
-          isClosable: true,
-        });
-
-      resetForm();
-      setMessageLines(1);
-    } catch (error) {
-      toast({
-        title: "Error al enviar Mensaje",
-        description: "Hubo un problema al enviar tu mensaje, intenta de nuevo más tarde.",
-        status: "error",
-        duration: 3000,
-        isClosable: true,
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    setTotalLines(13 + messageLines);
-  }, [messageLines]);
-
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { VscMail, VscLinkExternal } from "react-icons/vsc";
+const email = "josuealvro@gmail.com";
+const channels = [
+  { icon: VscMail, label: "Correo", value: email, href: "mailto:" + email },
+  {
+    icon: FaLinkedin,
+    label: "LinkedIn",
+    value: "Josué Álvarez Rodríguez",
+    href: "https://www.linkedin.com/in/josu%C3%A9-alvarez-rodr%C3%ADguez-012249264/",
+  },
+  {
+    icon: FaGithub,
+    label: "GitHub",
+    value: "@josuedevx",
+    href: "https://github.com/josuedevx",
+  },
+];
+export default function Contact() {
   return (
-    <Box minHeight="100%" width="100%">
-      <Box
-        w="full"
-        borderRadius="md"
-        fontFamily="monospace"
-        overflowX="hidden"
-        pr="1rem"
-      >
-        <Formik
-          initialValues={initialValues}
-          validationSchema={validationSchema}
-          onSubmit={handleSubmit}
-        >
-          {({ values, handleChange, handleBlur, errors, touched }) => {
-            const errorMap: Record<number, string> = {};
-            if (errors.name && touched.name) errorMap[10] = errors.name;
-            if (errors.email && touched.email) errorMap[11] = errors.email;
-            if (errors.subject && touched.subject)
-              errorMap[12] = errors.subject;
-            if (errors.message && touched.message)
-              errorMap[13] = errors.message;
-
-            return (
-              <Form>
-                <VStack
-                  align="flex-start"
-                  w="full"
-                  justify={{ md: "space-between" }}
-                >
-                  <HStack
-                    align="flex-start"
-                    spacing={2}
-                    w="full"
-                    overflowX={isMobile ? "auto" : "visible"}
-                  >
-                    <ContactCodeLines
-                      totalLines={totalLines}
-                      errorLines={Object.keys(errorMap).map(Number)}
-                      errorMessages={errorMap}
-                    />
-
-                    <VStack
-                      align="stretch"
-                      w="full"
-                      minW={isMobile ? "300px" : "auto"}
-                    >
-                      <ContactDetails />
-                      <ContactForm
-                        values={values}
-                        handleChange={handleChange}
-                        handleBlur={handleBlur}
-                        setMessageLines={setMessageLines}
-                      />
-                    </VStack>
-                  </HStack>
-
-                  <Button
-                    type="submit"
-                    bg="#0BCEAF"
-                    color="white"
-                    _hover={{ bg: "#09a88d" }}
-                    mt={4}
-                    ml={4}
-                    isLoading={loading}
-                    loadingText="Sending..."
-                  >
-                   Enviar mensaje
-                  </Button>
-                </VStack>
-              </Form>
-            );
-          }}
-        </Formik>
-      </Box>
-    </Box>
+    <div className="content contact">
+      <h1>Contacto</h1>
+      <p className="lead">
+        ¿Tienes una vacante o un proyecto en mente? Escríbeme y te respondo a la
+        brevedad.
+      </p>
+      {channels.map(({ icon: Icon, label, value, href }) => (
+        <a key={label} href={href}>
+          <Icon />
+          <span>
+            <strong>{label}</strong>
+            {value}
+          </span>
+          <VscLinkExternal />
+        </a>
+      ))}
+    </div>
   );
-};
-
-export default Contact;
+}

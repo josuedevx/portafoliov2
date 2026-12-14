@@ -42,7 +42,7 @@ const theme = extendTheme({
     },
   },
   styles: {
-    global: (props: any) => ({
+    global: (props: { colorMode: string }) => ({
       body: {
         // Default VS Code dark theme colors
         bg: props.colorMode === "dark" ? "gray.800" : "nightOwl.bg",
