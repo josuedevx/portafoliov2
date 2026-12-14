@@ -8,8 +8,10 @@ const fields = [
 
 const ContactForm = ({
   setMessageLines,
+  disabled,
 }: {
   setMessageLines: (lines: number) => void;
+  disabled: boolean;
 }) => (
   <VStack align="stretch" w="full">
     {fields.map(({ name, label, placeholder }) => (
@@ -24,6 +26,7 @@ const ContactForm = ({
           name={name}
           type={name === "email" ? "email" : "text"}
           required
+          isDisabled={disabled}
           variant="unstyled"
           flex="1 1 135px"
           minW={0}
@@ -45,6 +48,7 @@ const ContactForm = ({
       id="message"
       name="message"
       required
+      isDisabled={disabled}
       variant="unstyled"
       color="#CE9178"
       placeholder='"Tu mensaje aquí..."'
