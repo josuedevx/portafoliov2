@@ -28,6 +28,7 @@ export const featured = {
   role: "Desarrollo full stack",
   stack: ["Next.js", "Laravel", "MySQL", "Stripe"],
   icon: LuMailOpen,
+ image: "digitales.png",
 };
 
 export const projects: Project[] = [
@@ -48,6 +49,7 @@ export const projects: Project[] = [
     role: "Desarrollo full stack",
     stack: ["Next.js", "React", "TypeScript", "Node.js", "Express"],
     icon: LuFileSignature,
+    image: "contracts.png"
   },
   {
     name: "Monitoreo de sitios en Plesk",
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     role: "Desarrollo e infraestructura",
     stack: ["Cloudflare Workers", "Plesk", "Microsoft Teams"],
     icon: LuActivity,
+    image: "plesk.png"
   },
   {
     name: "DosisClara · Web y app móvil",

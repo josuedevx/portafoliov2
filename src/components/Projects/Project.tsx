@@ -103,7 +103,7 @@ const Project = ({
 
         {!Source && !Demo && (
           <Text mt="auto" color={secondaryText} fontSize="sm">
-            Proyecto privado · Disponible para platicar en entrevista
+            Proyecto privado · Acceso restringido
           </Text>
         )}
         {(Source || Demo) && (
